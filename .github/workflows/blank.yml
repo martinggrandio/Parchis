@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ParchisFinal
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int casillas = 0;
+            int posicion = 0;
+            int tirada = 0;
+            do
+            {
+                Console.WriteLine("Introduce los valores numéricos");
+                string inputUsuario = Console.ReadLine();
+                string[] valores = new string[3];
+                int i = 0;
+                foreach (char caracter in inputUsuario)
+                {
+                    if (caracter == ' ') i++;
+
+                    else valores[i] += caracter;
+                }
+                try
+                {
+                    casillas = int.Parse(valores[0]);
+                    posicion = int.Parse(valores[1]);
+                    tirada = int.Parse(valores[2]);
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("Los valores introducidos deben ser números positivos separados por espacios.");
+                }
+                if (casillas < 0 || posicion < 0 || tirada < 0) Console.WriteLine("Los valores introducidos deben ser números positivos.");
+                else if (posicion >= casillas || tirada >= casillas) Console.WriteLine("El total de casillas debe ser mayor que los otros dos números");
+                else if (casillas != 0 && (posicion == 0 || tirada == 0)) Console.WriteLine("El valor 0 solo es aceptado si va en todos los campos");
+                else Parchis(casillas, posicion, tirada);
+
+            } while (casillas != 0 && posicion != 0 && tirada != 0);
+        }
+        static void Parchis(int cas, int pos, int tir)
+        {
+            int casillasRestantes = cas - pos;
+
+            int operadorCasillas = casillasRestantes - tir;
+
+            int posicionFinal = cas + operadorCasillas;
+
+            if (cas != 0 && pos != 0 && tir != 0) Console.WriteLine(posicionFinal);
+        }
+    }
+}
